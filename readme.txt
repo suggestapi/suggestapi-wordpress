@@ -4,7 +4,7 @@ Tags: search, autocomplete, typeahead, woocommerce, product search
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.2.35
-Stable tag: 0.2.1
+Stable tag: 0.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,16 +106,23 @@ https://www.suggestapi.com/terms/ and https://www.suggestapi.com/privacy/.
 
 == Changelog ==
 
+= 0.2.2 =
+* Advertise the ARD catalog beside the existing AI Catalog link tag.
+* Mark compatibility as tested up to WordPress 7.2.
+
 = 0.2.1 =
 * Require a PHP release that includes the php2shell fixes (8.2.35, 8.3.36, 8.4.27, 8.5.12, or later in that line).
 
 = 0.2.0 =
 * Search proxy, shortcode, and shop grid search box.
 * Variation-level background sync via Action Scheduler with batched writes.
-* Agent ARD and ai-catalog discovery tags with API-resolved tenant.
+* Agent ai-catalog discovery tag with API-resolved tenant.
 * Settings General/Advanced tabs, live index picker, WP-CLI commands.
 
 == Upgrade Notice ==
+
+= 0.2.2 =
+Pages now emit ARD and AI Catalog discovery tags. Tested up to WordPress 7.2.
 
 = 0.2.1 =
 Requires PHP 8.2.35, 8.3.36, 8.4.27, or 8.5.12 (or a later release in that line). The plugin does not load on older PHP.

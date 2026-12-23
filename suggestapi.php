@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SuggestAPI
  * Description: WordPress + WooCommerce connector for SuggestAPI. Search, background catalog sync, and agent discovery.
- * Version: 0.2.1
+ * Version: 0.2.2
  * Requires PHP: 8.2.35
  * Requires at least: 6.0
  * License: GPLv2 or later
@@ -55,7 +55,7 @@ if ( ! suggestapi_php_is_patched() ) {
 }
 
 define( 'SUGGESTAPI_DIR', plugin_dir_path( __FILE__ ) );
-define( 'SUGGESTAPI_VERSION', '0.2.1' );
+define( 'SUGGESTAPI_VERSION', '0.2.2' );
 require_once SUGGESTAPI_DIR . 'includes/class-suggestapi.php';
 require_once SUGGESTAPI_DIR . 'includes/class-sync.php';
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
