@@ -349,10 +349,11 @@ final class SuggestAPI_Connector {
 		echo '<tr><th><label for="sapi_batch">Write batch size</label></th><td><input id="sapi_batch" type="number" min="1" max="500" name="batch_size" value="' . esc_attr( (int) $s['batch_size'] ) . '" class="small-text"> documents per upsert request</td></tr>';
 		echo '<tr><th><label for="sapi_chunk">Reindex page size</label></th><td><input id="sapi_chunk" type="number" min="10" max="2000" name="reindex_chunk_size" value="' . esc_attr( (int) $s['reindex_chunk_size'] ) . '" class="small-text"> products per background page (pages chain one at a time; docs pushed in write-batch POSTs)</td></tr>';
 		echo '<tr><th scope="row">Shop search box</th><td><label><input type="checkbox" name="shop_search_enabled" value="1"' . checked( ! empty( $s['shop_search_enabled'] ), true, false ) . '> Show SuggestAPI search box above the WooCommerce shop grid (<code>/shop/</code>)</label><p class="description">Same form as the shortcode, wired to the linked index. Untick to keep search only where you place <code>[suggestapi_search]</code>.</p></td></tr>';
-		echo '<tr><th scope="row">Agent discovery</th><td><label><input type="checkbox" name="agent_embed_enabled" value="1"' . checked( ! empty( $s['agent_embed_enabled'] ), true, false ) . '> Embed <code>ai-catalog</code> link tag in theme <code>&lt;head&gt;</code></label>';
+		echo '<tr><th scope="row">Agent discovery</th><td><label><input type="checkbox" name="agent_embed_enabled" value="1"' . checked( ! empty( $s['agent_embed_enabled'] ), true, false ) . '> Embed ARD and AI Catalog link tags in theme <code>&lt;head&gt;</code></label>';
 		$catalog_preview = self::agent_catalog_url();
-		if ( '' !== $catalog_preview ) {
-			echo '<p class="description">Currently emitting:<br><code>' . esc_html( '<link rel="ai-catalog" href="' . $catalog_preview . '">' ) . '</code></p>';
+		$ard_preview     = self::agent_ard_catalog_url();
+		if ( '' !== $catalog_preview && '' !== $ard_preview ) {
+			echo '<p class="description">Currently emitting:<br><code>' . esc_html( '<link rel="ard" href="' . $ard_preview . '">' ) . '</code><br><code>' . esc_html( '<link rel="ai-catalog" href="' . $catalog_preview . '">' ) . '</code></p>';
 		} else {
 			echo '<p class="description">No tag emitted until embed is enabled with a gateway URL and tenant.</p>';
 		}
@@ -826,6 +827,7 @@ final class SuggestAPI_Connector {
 		$result['agent_tenant']   = $agent['tenant'];
 		$result['agent_verified'] = $agent['verified'];
 		$result['agent_catalog']  = self::agent_catalog_url_for( $agent['tenant'] );
+		$result['agent_ard']      = self::agent_ard_catalog_url_for( $agent['tenant'] );
 		return rest_ensure_response( $result );
 	}
 
@@ -907,7 +909,7 @@ final class SuggestAPI_Connector {
 	}
 
 	// ---------------------------------------------------------------------
-	// Agent discovery (ai-catalog link tag)
+	// Agent discovery (ARD + AI Catalog link tags)
 	// ---------------------------------------------------------------------
 
 	/**
@@ -981,6 +983,17 @@ final class SuggestAPI_Connector {
 	}
 
 	/**
+	 * Gateway ARD catalog URL for a tenant, e.g.
+	 * https://agent.suggestapi.com/catalogs/drinkwine.ca/ard.json
+	 */
+	public static function agent_ard_catalog_url_for( string $tenant ): string {
+		if ( '' === $tenant ) {
+			return '';
+		}
+		return self::AGENT_BASE . '/catalogs/' . rawurlencode( $tenant ) . '/ard.json';
+	}
+
+	/**
 	 * Gateway catalog URL for the resolved tenant, e.g.
 	 * https://agent.suggestapi.com/catalogs/drinkwine.ca/ai-catalog.json
 	 * Empty when embed is disabled or the tenant is unresolved.
@@ -994,15 +1007,29 @@ final class SuggestAPI_Connector {
 	}
 
 	/**
-	 * Emit the agent ai-catalog tag in the theme <head>.
-	 * Same form as the gateway's originHtmlLink: <link rel="ai-catalog" href="...">
+	 * Gateway ARD catalog URL for the resolved tenant.
+	 * Empty when embed is disabled or the tenant is unresolved.
+	 */
+	public static function agent_ard_catalog_url(): string {
+		$s = self::settings();
+		if ( empty( $s['agent_embed_enabled'] ) ) {
+			return '';
+		}
+		return self::agent_ard_catalog_url_for( self::agent_tenant() );
+	}
+
+	/**
+	 * Emit the agent discovery tags in the theme <head>.
+	 * Same form as the gateway's originHtmlLink.
 	 */
 	public static function head_tags(): void {
-		$url = self::agent_catalog_url();
-		if ( '' === $url ) {
+		$ard_url     = self::agent_ard_catalog_url();
+		$catalog_url = self::agent_catalog_url();
+		if ( '' === $ard_url || '' === $catalog_url ) {
 			return;
 		}
-		echo "\n" . '<link rel="ai-catalog" href="' . esc_url( $url ) . '">' . "\n";
+		echo "\n" . '<link rel="ard" href="' . esc_url( $ard_url ) . '">' . "\n";
+		echo '<link rel="ai-catalog" href="' . esc_url( $catalog_url ) . '">' . "\n";
 	}
 
 	// ---------------------------------------------------------------------

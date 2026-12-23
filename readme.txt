@@ -23,7 +23,7 @@ agent-discovery tag so AI shopping agents can find your catalog.
   queue through Action Scheduler (bundled with WooCommerce) with a WP-Cron
   fallback. Variable products sync per variation.
 * Full catalog reindex with progress, retry with backoff, and error log.
-* AI agent discovery: `ai-catalog` link tag resolved from the SuggestAPI agent
+* AI agent discovery: `ard` and `ai-catalog` link tags resolved from the SuggestAPI agent
   gateway for your merchant domain.
 * WP-CLI commands: `wp suggestapi status|test-connection|reindex|index-product`.
 
@@ -63,7 +63,7 @@ and a private write key saved. The status panel shows exactly which is missing.
 = Do AI agents see my catalog? =
 
 When the agent tag is enabled and your domain is a registered agent tenant,
-every theme page emits `<link rel="ai-catalog" …>` pointing at your catalog.
+every theme page emits `<link rel="ard" …>` and `<link rel="ai-catalog" …>` pointing at your catalog.
 The settings page shows the resolved tenant and a link to the live catalog.
 
 = Which PHP versions does SuggestAPI run on? =
@@ -92,7 +92,7 @@ This plugin connects your site to the SuggestAPI service
   pushed to `https://api.suggestapi.com` to keep your search index current.
 * Agent discovery (when enabled): your site domain is looked up at
   `https://agent.suggestapi.com` to resolve your registered agent tenant, and
-  pages carry an `ai-catalog` link tag pointing at your catalog.
+  pages carry `ard` and `ai-catalog` link tags pointing at your catalog.
 
 SuggestAPI's terms and privacy policy apply to data it processes:
 https://www.suggestapi.com/terms/ and https://www.suggestapi.com/privacy/.
@@ -112,7 +112,7 @@ https://www.suggestapi.com/terms/ and https://www.suggestapi.com/privacy/.
 = 0.2.0 =
 * Search proxy, shortcode, and shop grid search box.
 * Variation-level background sync via Action Scheduler with batched writes.
-* Agent ai-catalog discovery tag with API-resolved tenant.
+* Agent ARD and ai-catalog discovery tags with API-resolved tenant.
 * Settings General/Advanced tabs, live index picker, WP-CLI commands.
 
 == Upgrade Notice ==

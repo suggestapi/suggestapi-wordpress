@@ -29,7 +29,12 @@ try {
 		'https://agent.suggestapi.com/catalogs/drinkwine.ca/ai-catalog.json' === SuggestAPI_Connector::agent_catalog_url_for( 'drinkwine.ca' ),
 		'catalog URL shape correct'
 	);
+	sapi_acheck(
+		'https://agent.suggestapi.com/catalogs/drinkwine.ca/ard.json' === SuggestAPI_Connector::agent_ard_catalog_url_for( 'drinkwine.ca' ),
+		'ARD catalog URL shape correct'
+	);
 		sapi_acheck( '' === SuggestAPI_Connector::agent_catalog_url_for( '' ), 'empty tenant yields empty catalog URL' );
+		sapi_acheck( '' === SuggestAPI_Connector::agent_ard_catalog_url_for( '' ), 'empty tenant yields empty ARD catalog URL' );
 
 	// Full emit path with a registered site domain: exact gateway tag form.
 	update_option( 'home', 'https://drinkwine.ca', false );
@@ -38,6 +43,10 @@ try {
 	ob_start();
 	SuggestAPI_Connector::head_tags();
 	$head = ob_get_clean();
+	sapi_acheck(
+		false !== strpos( $head, '<link rel="ard" href="https://agent.suggestapi.com/catalogs/drinkwine.ca/ard.json">' ),
+		'head emits exact ARD tag form'
+	);
 	sapi_acheck(
 		false !== strpos( $head, '<link rel="ai-catalog" href="https://agent.suggestapi.com/catalogs/drinkwine.ca/ai-catalog.json">' ),
 		'head emits exact gateway tag form'

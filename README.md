@@ -52,6 +52,7 @@ Manual equivalent:
    or anywhere you put `[suggestapi_search]`.
 7. REST: `/wp-json/suggestapi/v1/search?q=shoes`, `/wp-json/suggestapi/v1/health`.
 8. Agent tag: view page source on any theme page, expect
+   `<link rel="ard" href="https://agent.suggestapi.com/catalogs/{tenant}/ard.json">`
    `<link rel="ai-catalog" href="https://agent.suggestapi.com/catalogs/{tenant}/ai-catalog.json">`
    in `<head>` (toggle + tenant under SuggestAPI admin menu).
 
@@ -104,6 +105,7 @@ same box queries your synced products.
 Every theme page emits the agent discovery tag via `wp_head` (priority 1), same
 form as the gateway's `originHtmlLink`
 (`suggestapi_agent/src/index.ts:getTenantAgentMetadata`):
+`<link rel="ard" href="{agent_url}/catalogs/{tenant}/ard.json">` and
 `<link rel="ai-catalog" href="{agent_url}/catalogs/{tenant}/ai-catalog.json">`.
 Tenant is always the site domain (read-only in settings, never user-editable);
 uncheck the embed box to stop emitting. Verified by `tests/test-agent-tag.sh`.

@@ -24,7 +24,7 @@ if [ "${SKIP_WP:-0}" = "1" ]; then
 else
   echo "=== 4/6 WP REST ==="
   ./tests/test-wp-rest.sh
-  echo "=== 5/6 agent ai-catalog tag ==="
+  echo "=== 5/6 agent discovery tags ==="
   ./tests/test-agent-tag.sh
   echo "=== 6/6 frontend search page ==="
   ./tests/test-frontend.sh
